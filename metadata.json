@@ -1,0 +1,8 @@
+{
+  "name": "هارلو وأولاده — صالون حلاقة كلاسيكي",
+  "description": "موقع صالون هارلو وأولاده للحلاقة الكلاسيكية بخط الرقعة العربي، يعرض تجربة الدخول التفاعلية وخدمات الحلاقة وقائمة الأسعار.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

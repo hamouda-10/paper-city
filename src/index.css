@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+:root {
+  --u: calc(100vw / 1440);
+  --ink: #141821;
+  --dark: #0F141E;
+  --mid: #433A2D;
+  --brass: #B8893A;
+  --brass-hi: #D2A65A;
+  --bone: #F1EEE8;
+  --paper: #F7F4ED;
+  --body-text: #2B2F38;
+  --card-caption: #30343d;
+
+  --font-ruqaa: "Aref Ruqaa", serif;
+  --font-body: "IBM Plex Sans Arabic", sans-serif;
+  --font-mono: "DM Mono", monospace;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --u: calc(100vw / 1000);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --u: calc(100vw / 420);
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--dark);
+    color: var(--bone);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--dark);
+    overflow-x: clip;
+  }
+}
+
+.font-ruqaa {
+  font-family: var(--font-ruqaa);
+  letter-spacing: 0 !important;
+  font-feature-settings: "liga" 1, "calt" 1;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* On-load reveal animation */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(calc(16 * var(--u)));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-onload {
+  opacity: 0;
+  animation: riseIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Scroll cue chevron gentle nudge */
+@keyframes chevronNudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.animate-chevron {
+  animation: chevronNudge 2.2s ease-in-out infinite;
+}
+
+/* Slow dignified heritage marquee (RTL continuous loop) */
+@keyframes marqueeFlow {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+.hs-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeFlow 36s linear infinite;
+}
+
+.hs-marquee-wrap:hover .hs-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Subtle metallic brass shimmer sweep on hover */
+@keyframes brassSheen {
+  from {
+    transform: translateX(120%) skewX(-20deg);
+  }
+  to {
+    transform: translateX(-160%) skewX(-20deg);
+  }
+}
+
+.hs-sheen-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.hs-sheen-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(210, 166, 90, 0.14) 50%,
+    transparent 100%
+  );
+  transform: translateX(180%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.hs-sheen-card:hover::after {
+  animation: brassSheen 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Panel cross-fade entrance */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-in {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-chevron,
+  .hs-marquee-track,
+  .animate-panel-in {
+    animation: none !important;
+  }
+  .hs-sheen-card:hover::after {
+    animation: none !important;
+  }
+}
+
+/* Shared button physics & variants */
+.hs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ruqaa);
+  font-weight: 700;
+  font-size: calc(18 * var(--u));
+  line-height: 1.15;
+  padding: calc(14 * var(--u)) calc(28 * var(--u));
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease;
+}
+
+@media (max-width: 767px) {
+  .hs-btn {
+    font-size: calc(16 * var(--u));
+    padding: calc(13 * var(--u)) calc(20 * var(--u));
+  }
+}
+
+.hs-btn:hover {
+  transform: translateY(-2px);
+}
+
+.hs-btn:focus-visible {
+  outline: 2px solid var(--brass-hi);
+  outline-offset: 3px;
+}
+
+.hs-btn-brass {
+  background-color: var(--brass);
+  color: var(--ink);
+}
+
+.hs-btn-brass:hover {
+  background-color: var(--brass-hi);
+}
+
+.hs-btn-ghost {
+  background-color: rgba(15, 20, 30, 0.24);
+  border-color: rgba(241, 238, 232, 0.55);
+  color: var(--bone);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.hs-btn-ghost:hover {
+  border-color: var(--bone);
+  background-color: rgba(241, 238, 232, 0.12);
+}
+
+.hs-btn-ink {
+  background-color: var(--ink);
+  color: var(--bone);
+}
+
+.hs-btn-ink:hover {
+  background-color: var(--mid);
+}
+
+/* Text reveal on scroll */
+.reveal-block {
+  opacity: 0;
+  transform: translateY(calc(28 * var(--u)));
+  transition:
+    opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth CSS grid accordion transition */
+.hs-accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  opacity: 0;
+}
+
+.hs-accordion-content.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.hs-accordion-inner {
+  overflow: hidden;
+}
+
+/* Burger menu overlay */
+.hs-menu-overlay {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.hs-menu-overlay.is-open {
+  clip-path: inset(0 0 0% 0);
+  pointer-events: auto;
+}
+
+.hs-menu-link {
+  opacity: 0;
+  transform: translateY(40%);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.25s ease;
+}
+
+.hs-menu-overlay.is-open .hs-menu-link {
+  opacity: 1;
+  transform: translateY(0);
+}
